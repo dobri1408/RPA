@@ -4,7 +4,62 @@
     {
       "filePath": "Main.xaml",
       "uniqueId": "21673e8b-95e1-4d62-a201-361bd6c41ac1",
-      "type": "process"
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_ConfigPath": {
+            "type": "string"
+          },
+          "in_ProductRow": {
+            "type": "object",
+            "properties": {
+              "RowError": {
+                "type": "string"
+              },
+              "RowState": {
+                "enum": [
+                  "Detached",
+                  "Unchanged",
+                  "Added",
+                  "Deleted",
+                  "Modified"
+                ],
+                "readOnly": true
+              },
+              "Table": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "readOnly": true
+              },
+              "ItemArray": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "HasErrors": {
+                "type": "boolean",
+                "readOnly": true
+              }
+            }
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "out_ProductResultDT": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
     }
   ]
 }
