@@ -10,6 +10,7 @@
     "UiPath.MicrosoftOffice365.Activities": "[3.5.10]",
     "UiPath.OmniPage.Activities": "[1.21.0]",
     "UiPath.System.Activities": "[25.10.3]",
+    "UiPath.UIAutomation.Activities": "[25.10.21]",
     "UiPath.WebAPI.Activities": "[2.3.2]"
   },
   "webServices": [],
