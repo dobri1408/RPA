@@ -152,6 +152,7 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
       <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable2</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <sap:WorkflowViewStateService.ViewState>
@@ -159,16 +160,16 @@
       <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="991.6,2783.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="991.6,2964" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="511.2,2760" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="511.2,2940.8" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <Sequence.Variables>
         <Variable x:TypeArguments="sd:DataTable" Name="dt_invoiceProduct" />
-        <Variable x:TypeArguments="x:String" Default="C:\Users\Alexandru\Documents\UiPath\RPA-master\TestData\Factura 269102413368 DANTE INTERNATIONAL SA 28.05.2025 (1).pdf" Name="strDocPath" />
+        <Variable x:TypeArguments="x:String" Default="C:\Users\Alexandru\Documents\UiPath\RPA-master\TestData\Factura FM2024008919 METO INTERNATIONAL IMPORT EXPORT S.R.L. 17.10.2024.pdf" Name="strDocPath" />
         <Variable x:TypeArguments="p8:DocumentTaxonomy" Name="Taxonomy" />
         <Variable x:TypeArguments="x:String" Name="strDocText" />
         <Variable x:TypeArguments="p3:Document" Name="DOM" />
@@ -176,6 +177,7 @@
         <Variable x:TypeArguments="p7:ExtractionResult" Name="extractionResults" />
         <Variable x:TypeArguments="p7:ExtractionResult" Name="validatedResults" />
         <Variable x:TypeArguments="sd:DataSet" Name="datasetResults" />
+        <Variable x:TypeArguments="sd:DataTable" Name="dtfromScraping" />
       </Sequence.Variables>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -328,9 +330,14 @@
           </ActivityAction>
         </ui:ForEach.Body>
       </ui:ForEach>
-      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ExtractFromPDF - Invoke Workflow File (ExtractFromPDF.xaml)" sap:VirtualizedContainerService.HintSize="477.6,172" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ExtractFromPDF.xaml">
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="ExtractFromPDFV2 - Invoke Workflow File (ExtractFromPDFV2.xaml)" sap:VirtualizedContainerService.HintSize="477.6,180.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ExtractFromPDFV2.xaml">
         <ui:InvokeWorkflowFile.Arguments>
           <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_InvoiceProduct">[dt_invoiceProduct]</OutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+      </ui:InvokeWorkflowFile>
+      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="TabelExcel - Invoke Workflow File (TabelExcel.xaml)" sap:VirtualizedContainerService.HintSize="477.6,172" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="FinalSearchResultsExcel.xaml">
+        <ui:InvokeWorkflowFile.Arguments>
+          <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_FinalResults">[dtfromScraping]</InArgument>
         </ui:InvokeWorkflowFile.Arguments>
       </ui:InvokeWorkflowFile>
     </Sequence>
