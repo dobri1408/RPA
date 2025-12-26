@@ -145,22 +145,18 @@
       <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ExtractFromPDF" sap:VirtualizedContainerService.HintSize="991.6,3968.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ExtractFromPDF" sap:VirtualizedContainerService.HintSize="886.8000000000001,3928.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="ExtractFromPDF" sap:VirtualizedContainerService.HintSize="511.2,3945.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="ExtractFromPDF" sap:VirtualizedContainerService.HintSize="511.2,3905.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <Sequence.Variables>
         <Variable x:TypeArguments="x:String" Default="C:\Users\Alexandru\Documents\UiPath\RPA-master\config.json" Name="in_ConfigPath" />
         <Variable x:TypeArguments="x:String" Name="strConfigJSON" />
         <Variable x:TypeArguments="njl:JObject" Name="Config" />
-        <Variable x:TypeArguments="x:String" Name="strDocPath">
-          <Variable.Default>
-            <Literal x:TypeArguments="x:String">C:\Users\Alexandru\Documents\UiPath\RPA-master\TestData\Factura FM2024008919 METO INTERNATIONAL IMPORT EXPORT S.R.L. 17.10.2024.pdf</Literal>
-          </Variable.Default>
-        </Variable>
+        <Variable x:TypeArguments="x:String" Default="C:\Users\Alexandru\Documents\UiPath\RPA-master\TestData\Factura FM2024008919 METO INTERNATIONAL IMPORT EXPORT S.R.L. 17.10.2024.pdf" Name="strDocPath" />
         <Variable x:TypeArguments="p8:DocumentTaxonomy" Name="Taxonomy" />
         <Variable x:TypeArguments="x:String" Name="strDocText" />
         <Variable x:TypeArguments="p3:Document" Name="DOM" />
@@ -199,7 +195,7 @@
         </ui:DeserializeJson.JsonString>
       </ui:DeserializeJson>
       <p:LoadTaxonomy DisplayName="Load Taxonomy" sap:VirtualizedContainerService.HintSize="477.6,137.6" sap2010:WorkflowViewState.IdRef="LoadTaxonomy_1" Taxonomy="[taxonomy]" />
-      <p:DigitizeDocument ApplyOcrMigrated="True" ApplyOcrOnPdf="Auto" DegreeOfParallelism="-1" DetectCheckboxes="True" DisplayName="Digitize Document" DocumentObjectModel="[DOM]" DocumentPath="[Config(&quot;Input&quot;).ToString]" DocumentText="[strDocText]" ForceApplyOCR="False" sap:VirtualizedContainerService.HintSize="477.6,372" sap2010:WorkflowViewState.IdRef="DigitizeDocument_1">
+      <p:DigitizeDocument ApplyOcrMigrated="True" ApplyOcrOnPdf="Auto" DegreeOfParallelism="-1" DetectCheckboxes="True" DisplayName="Digitize Document" DocumentObjectModel="[DOM]" DocumentPath="[Config(&quot;Input&quot;).ToString]" DocumentText="[strDocText]" ForceApplyOCR="False" sap:VirtualizedContainerService.HintSize="477.6,332" sap2010:WorkflowViewState.IdRef="DigitizeDocument_1">
         <p:DigitizeDocument.OCREngine>
           <ActivityFunc x:TypeArguments="sd1:Image, x:String, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
             <ActivityFunc.Argument1>
